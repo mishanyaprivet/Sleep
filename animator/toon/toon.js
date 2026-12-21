@@ -144,7 +144,7 @@ function buildChunks(words){CHUNKS=[];let cur=[];words.forEach((w,i)=>{cur.push(
   CHUNKS.forEach((c,i)=>{c.s=c[0].s-.05;c.e=CHUNKS[i+1]?CHUNKS[i+1][0].s-.05:c[c.length-1].e+.6})}
 const HL=/^(либо|дота|проиграла|спойлер)/i;
 function captions(t,y=1250){const c=CHUNKS.find(c=>t>=c.s&&t<c.e);if(!c)return;const k=pop(t,c.s,.18);const size=88;ctx.save();ctx.translate(540,y);ctx.scale(.85+.15*k,.85+.15*k);ctx.font=`900 ${size}px ${FONT}`;ctx.textBaseline='middle';
-  const txt=c.map(w=>w.w.replace(/[.,:;]$/,'').toUpperCase());const ws=txt.map(s=>ctx.measureText(s).width);const gap=26;let tot=ws.reduce((a,b)=>a+b,0)+gap*(txt.length-1);const fit=Math.min(1,960/tot);ctx.scale(fit,fit);let x=-tot/2;
+  const txt=c.map(w=>w.w.replace(/[.,:;…]+$/,'').toUpperCase());const ws=txt.map(s=>ctx.measureText(s).width);const gap=26;let tot=ws.reduce((a,b)=>a+b,0)+gap*(txt.length-1);const fit=Math.min(1,960/tot);ctx.scale(fit,fit);let x=-tot/2;
   txt.forEach((s,i)=>{const w=c[i],act=t>=w.s-.03;ctx.save();ctx.translate(x+ws[i]/2,0);const wk=act?1+.12*Math.max(0,1-(t-w.s)/.15):1;ctx.scale(wk,wk);ctx.textAlign='center';ctx.lineJoin='round';
     ctx.lineWidth=22;ctx.strokeStyle=O;ctx.strokeText(s,4,8);ctx.fillStyle=O;ctx.fillText(s,4,8);ctx.strokeText(s,0,0);ctx.fillStyle=act?(HL.test(s)?'#ffde3a':'#ffffff'):'rgba(255,255,255,.55)';if(act&&HL.test(s))ctx.fillStyle='#ffde3a';ctx.fillText(s,0,0);ctx.restore();x+=ws[i]+gap});ctx.restore()}
 

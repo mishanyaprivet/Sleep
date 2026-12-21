@@ -7,7 +7,7 @@ for i,(sp,l,tag) in enumerate(lines):
     else: segs.append({'sp':sp,'idx':[i]})
 words=[];scenes=[None]*len(lines);offset=0.0;GAP=float(os.environ.get("GAP","0.2"));files=[]
 for k,sg in enumerate(segs):
-    vid,model,vs=VOICE[sg['sp']];text="\n".join(lines[i][2]+lines[i][1] for i in sg['idx'])
+    vid,model,vs=VOICE[sg['sp']];vs=dict(vs,stability=float(os.environ['STAB'])) if os.environ.get('STAB') else vs;text="\n".join(lines[i][2]+lines[i][1] for i in sg['idx'])
     fn=f"seg{k}.mp3";cj=f"seg{k}.json"
     if os.path.exists(cj) and json.load(open(cj)).get('text')==text and os.path.exists(fn):
         d=json.load(open(cj))

@@ -28,5 +28,5 @@ window.init=()=>{
     bigText(540,760,'VS',lost?'#ffffff':'#ffde3a',pop(t,c3+.08,.35),-.12,230);
     stamp(300,1000,'ПРОИГРАЛА','#e0141e',lost?clamp((t-tLose)/.18):0,-.2,92);
     if(lost)sticker(820,600,'+25 MMR','#4fd26a','#fff',pop(t,tLose+.25),.08,60)}}];
- window.EVENTS={whoosh:SHOTS.slice(1).map(s=>s.s),pop:[.2,.45,tYa,tDota],vs:[c3+.08],stamp:[tLose],ding:[tLose+.25]};
+ window.EVENTS={stamp:[tLose]};
 };
