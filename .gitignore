@@ -2,3 +2,9 @@ node_modules
 dist
 *.log
 .DS_Store
+animator/toon/*/video.mp4
+animator/toon/*/*.wav
+animator/toon/*/prev_*.jpg
+animator/toon/*/anim.html
+animator/toon/*/events.json
+animator/toon/*/*_test.mp4
