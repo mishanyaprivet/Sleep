@@ -7,5 +7,6 @@ css=''.join(f"@font-face{{font-family:'{fam}';font-weight:{w};src:url('../fonts/
 html=f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}html,body{{margin:0;background:#000}}canvas{{display:block}}</style></head><body>
 <div style="font-family:Rubik;font-weight:900;position:absolute;opacity:0">аА</div><div style="font-family:'Russo One';position:absolute;opacity:0">аА</div>
 <canvas id="c" width="1080" height="1920"></canvas><script>{open(os.path.join(here,'toon.js')).read()}
+{open(os.path.join(here,'pro.js')).read()}
 {open(os.path.join(ep,'scenes.js')).read()}</script></body></html>"""
 open(os.path.join(ep,'anim.html'),'w').write(html);print('built',ep)
