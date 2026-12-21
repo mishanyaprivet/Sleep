@@ -78,9 +78,10 @@ window.init=()=>{
   {s:S(20)-.05,e:S(21)-.05,draw:(t,u)=>{rays('#fff3a8','#ffb020',540,700,t);const k=clamp(u/1.0);scales(540,560,Math.sin(u*6)*.12*(1-k)+.22*eo(k),t);sticker(540,400,'ВЗВЕШИВАЮ...','#1b1b1b','#ffde3a',pop(t,S(20)+.1),-.03,60)}},
   {s:S(21)-.05,e:S(22)-.05,zoom:[1.0,1.08],fx:540,fy:900,draw:(t,u)=>{const td=L(21,/^дота/i);room(t);door(80,1400,0);const k=clamp((t-td)/1.3);if(t>td)toon(lerp(360,200,k),880,.5,LERA,{t,legs:1,walk:t*12,expr:'angry',look:-1,pose:'idle',item:ITEM.suitcase});
     toon(740,1140,.8,TEAM,{t,expr:t>=td?'happy':'focus',pose:t>=td?'fist':'idle',gk:clamp((t-td)/.2),headset:1,blink:blink(t)});
-    sticker(540,420,'НУ КОРОЧЕ...','#1b1b1b','#fff',pop(t,S(21)),-.04,70);bigText(540,700,'ДОТА!','#ffde3a',pop(t,td,.35),-.08,190)}},
-  {s:S(22)-.05,e:99,zoom:[1.0,1.06],draw:(t,u)=>{const tr=L(22,/^рейтинг/i);rays('#ff7ab0','#c7235e',540,800,t);toon(540,1260,1.05,LERA,{t,expr:'smirk',headOn:1,look:-.3,blink:blink(t)});
-    if(t>=tr){rankBar(160,330,'ЛЕРА',6500,7000,'#ff4f8b',(t-tr)/.8);rankBar(160,470,'ТЁМА',2100,7000,'#2f5fd8',(t-tr-.2)/.8)}
-    sticker(540,1500,'НУ КОРОЧЕ','#e0141e','#fff',pop(t,T.dur+.2),-.04,80)}}];
+    sticker(540,420,'ВЫБОР ОЧЕВИДЕН','#1b1b1b','#fff',pop(t,S(21)),-.04,64);bigText(540,700,'ДОТА!','#ffde3a',pop(t,td,.35),-.08,190)}},
+  {s:S(22)-.05,e:S(23)-.05,zoom:[1.0,1.06],draw:(t,u)=>{const tr=L(22,/^рейтинг/i);rays('#ff7ab0','#c7235e',540,800,t);toon(540,1260,1.05,LERA,{t,expr:'smirk',headOn:1,look:-.3,blink:blink(t)});
+    if(t>=tr){rankBar(160,330,'ЛЕРА',6500,7000,'#ff4f8b',(t-tr)/.8);rankBar(160,470,'ТЁМА',2100,7000,'#2f5fd8',(t-tr-.2)/.8)}}},
+  {s:S(23)-.05,e:99,zoom:[1.0,1.1],draw:(t,u)=>{const td=L(23,/^дота/i);rays('#5ce1e6','#1a3fa8',540,800,t);toon(540,1330,1.15,TEAM,{t,expr:'smirk',headset:1,pose:'shrug',gk:clamp(u/.3),look:0,talk:talkW(t,S(23),lineEnd(23)),blink:blink(t)});
+    bigText(540,480,'ДОТА.','#ffde3a',pop(t,td,.35),-.06,150);sticker(540,320,'КОРОЧЕ ГОВОРЯ','#e0141e','#fff',pop(t,S(23)+.05),-.04,80)}}];
  window.EVENTS={stamp:[tLose],vs:[L(21,/^дота/i)]};
 };
