@@ -2,7 +2,10 @@
 import json,numpy as np,wave,sys
 SR=44100;ev=json.load(open('events.json'));T=ev['total'];E=ev['events'];N=int(SR*(T+.5))
 def wr(fn,x):x=np.clip(x,-1,1);w=wave.open(fn,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32000).astype(np.int16).tobytes());w.close()
-def add(buf,t,x,g=1.):i=int(t*SR);j=min(len(buf),i+len(x));buf[i:j]+=x[:j-i]*g
+def add(buf,t,x,g=1.):
+  i=int(t*SR)
+  if i>=len(buf) or i<0:return
+  j=min(len(buf),i+len(x));buf[i:j]+=x[:j-i]*g
 r=np.random.default_rng(1);tt=lambda d:np.arange(int(d*SR))/SR
 def kick():t=tt(.35);f=50+120*np.exp(-t*30);return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*9)
 def snare():t=tt(.25);return (r.standard_normal(len(t))*.6+np.sin(2*np.pi*190*t)*.4)*np.exp(-t*18)

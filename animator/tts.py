@@ -26,12 +26,13 @@ for k,sg in enumerate(segs):
             w=m.group()
             if re.fullmatch(r"[—–-]",w):continue
             words.append({"w":w,"s":round(offset+st[idx+m.start()],3),"e":round(offset+en[idx+m.end()-1],3),"l":i,"sp":lines[i][0]})
-    files.append((fn,offset));offset+=dur+GAP
+    if os.environ.get('TRIM')=='1':li=max(i for i,c in enumerate(ch) if c.isalpha());dur=min(dur,en[li]+0.2)
+    files.append((fn,offset,dur));offset+=dur+GAP
 inputs=[];flt=[]
-for j,(fn,off) in enumerate(files):
+for j,(fn,off,dd) in enumerate(files):
     inputs+=['-i',fn];ms=int(off*1000)
-    fx="highpass=f=60,lowpass=f=9000,aecho=0.85:0.6:55|110:0.16|0.08" if os.environ.get("ECHO","1")=="1" else "highpass=f=70,acompressor=threshold=0.1:ratio=3"
-    flt.append(f"[{j}:a]aresample=44100,{fx},adelay={ms}|{ms}[a{j}]")
+    fx="highpass=f=60,lowpass=f=9000,aecho=0.85:0.6:55|110:0.16|0.08" if os.environ.get("ECHO","1")=="1" else "highpass=f=70,acompressor=threshold=0.06:ratio=4:attack=5:release=80:makeup=2,volume=1.5"
+    flt.append(f"[{j}:a]atrim=0:{dd:.3f},aresample=44100,{fx},adelay={ms}|{ms}[a{j}]")
 k=float(os.environ.get("K","1.27"))
 flt.append("".join(f"[a{j}]" for j in range(len(files)))+f"amix=inputs={len(files)}:normalize=0,atempo={k}[out]")
 subprocess.check_call(['ffmpeg','-v','error','-y',*inputs,'-filter_complex',";".join(flt),'-map','[out]','-ac','1','voice_fast.wav'])
