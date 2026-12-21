@@ -81,7 +81,10 @@ window.init=()=>{
     sticker(540,420,'ВЫБОР ОЧЕВИДЕН','#1b1b1b','#fff',pop(t,S(21)),-.04,64);bigText(540,700,'ДОТА!','#ffde3a',pop(t,td,.35),-.08,190)}},
   {s:S(22)-.05,e:S(23)-.05,zoom:[1.0,1.06],draw:(t,u)=>{const tr=L(22,/^рейтинг/i);rays('#ff7ab0','#c7235e',540,800,t);toon(540,1260,1.05,LERA,{t,expr:'smirk',headOn:1,look:-.3,blink:blink(t)});
     if(t>=tr){rankBar(160,330,'ЛЕРА',6500,7000,'#ff4f8b',(t-tr)/.8);rankBar(160,470,'ТЁМА',2100,7000,'#2f5fd8',(t-tr-.2)/.8)}}},
-  {s:S(23)-.05,e:99,zoom:[1.0,1.1],draw:(t,u)=>{const td=L(23,/^дота/i);rays('#5ce1e6','#1a3fa8',540,800,t);toon(540,1330,1.15,TEAM,{t,expr:'smirk',headset:1,pose:'shrug',gk:clamp(u/.3),look:0,talk:talkW(t,S(23),lineEnd(23)),blink:blink(t)});
-    bigText(540,480,'ДОТА.','#ffde3a',pop(t,td,.35),-.06,150);sticker(540,320,'КОРОЧЕ ГОВОРЯ','#e0141e','#fff',pop(t,S(23)+.05),-.04,80)}}];
+  {s:S(23)-.05,e:S(24)-.05,zoom:[1.0,1.1],draw:(t,u)=>{const td=L(23,/^дота/i);rays('#5ce1e6','#1a3fa8',540,800,t);toon(540,1330,1.15,TEAM,{t,expr:'smirk',headset:1,pose:'shrug',gk:clamp(u/.3),look:0,talk:talkW(t,S(23),lineEnd(23)),blink:blink(t)});
+    bigText(540,480,'ДОТА.','#ffde3a',pop(t,td,.35),-.06,150);sticker(540,320,'КОРОЧЕ ГОВОРЯ','#e0141e','#fff',pop(t,S(23)+.05),-.04,80)}},
+  {s:S(24)-.05,e:99,zoom:[1.0,1.06],draw:(t,u)=>{const tc=L(24,/^пиши/i);rays('#ffde3a','#ff6a00',540,800,t);toon(540,1330,1.1,TEAM,{t,expr:'happy',headset:1,pose:t>=tc?'point':'shrug',gk:clamp(u/.25),look:0,talk:talkW(t,S(24),lineEnd(24)),blink:blink(t)});
+    sticker(540,330,'ПРО КАКУЮ СИТУАЦИЮ?',TEMA.col,'#fff',pop(t,S(24)+.1),-.04,64);
+    if(t>=tc){const k=pop(t,tc);sticker(540,500,'ПИШИ В КОММЕНТАХ','#e0141e','#fff',k,.03,70);const b=Math.sin(t*8)*18;ctx.save();ctx.translate(540,1560+b);ctx.scale(k,k);fillStroke(P('M-45 -160 H45 V0 H110 L0 130 L-110 0 H-45 Z'),'#ffde3a',12);ctx.restore()}}}];
  window.EVENTS={stamp:[tLose],vs:[L(21,/^дота/i)]};
 };
