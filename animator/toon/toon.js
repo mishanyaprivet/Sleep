@@ -100,7 +100,7 @@ function head(sp,st,t){const e=Object.assign({},EXPR[st.expr||'neutral']||EXPR.n
   if(st.bandage){ctx.save();ctx.translate(410,470);ctx.rotate(-.5);fillStroke(ph('M-60 -18 H60 V18 H-60 Z'),'#f5e0c0',6);ctx.rotate(1);fillStroke(ph('M-60 -18 H60 V18 H-60 Z'),'#f5e0c0',6);ctx.restore()}
   if(st.vein){ctx.save();ctx.translate(640,250);ctx.strokeStyle='#e0141e';ctx.lineWidth=9;[0,1,2,3].forEach(i=>{ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(8,8);ctx.quadraticCurveTo(26,8,26,30);ctx.stroke()});ctx.restore()}}
 // руки: углы от вертикали вниз; >0 — наружу. a2 — абсолютный угол предплечья
-const POSE={idle:[[.12,.05],[.12,.05]],cross:[[.12,-1.65],[.18,-1.45]],hips:[[.75,-.7],[.75,-.7]],self:[[.15,-2.2],[.12,.05]],point:[[1.35,1.45],[.12,.05]],up:[[.5,2.85],[.12,.05]],shrug:[[.85,2.3],[.85,2.3]],game:[[.05,-.9],[.05,-.9]],wave:[[1.1,2.6],[.12,.05]],fist:[[.5,-2.75],[.5,-2.75]],cheer:[[.9,2.3],[.9,2.3]],catch:[[.35,-2.2],[.35,-2.2]],face:[[.3,-2.75],[.3,-2.75]]};
+const POSE={idle:[[.12,.05],[.12,.05]],cross:[[.12,-1.65],[.18,-1.45]],hips:[[.75,-.7],[.75,-.7]],self:[[.15,-2.2],[.12,.05]],point:[[1.35,1.45],[.12,.05]],up:[[.5,2.85],[.12,.05]],shrug:[[.85,2.3],[.85,2.3]],game:[[.05,-.9],[.05,-.9]],wave:[[1.1,2.6],[.12,.05]],fist:[[.5,-2.75],[.5,-2.75]],phone:[[.3,-2.8],[.12,.05]],arms:[[1.45,1.6],[1.45,1.6]],cheer:[[.9,2.3],[.9,2.3]],catch:[[.35,-2.2],[.35,-2.2]],face:[[.3,-2.75],[.3,-2.75]]};
 function arm(sp,side,a1,a2,hand,item){const sx=500+side*(sp.top==='tank'?250:285),sy=sp.top==='tank'?850:860;const L1=290,L2=270;const d=a=>[side*Math.sin(a),Math.cos(a)];
   const e=[sx+d(a1)[0]*L1,sy+d(a1)[1]*L1],w=[e[0]+d(a2)[0]*L2,e[1]+d(a2)[1]*L2];const bare=sp.top==='tank';const col=bare?sp.skin:sp.col,wd=bare?104:122;
   line([sx,sy,e[0],e[1],w[0],w[1]],O,wd+18);line([sx,sy,e[0],e[1],w[0],w[1]],col,wd);
@@ -167,7 +167,7 @@ function render(t){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);const i=
   if(sh.over)sh.over(t,u,sh);captions(t);flash(t,sh.s,.1,.5)}
 
 // ---------- реквизит ----------
-const ITEM={
+const ITEM={phone:()=>{ctx.save();ctx.translate(0,40);fillStroke(P('M-38 -80 H38 V80 H-38 Z'),'#1b1b1b',7);ctx.fillStyle='#5ce1e6';ctx.fillRect(-28,-66,56,120);ctx.restore()},ball:()=>{soccer(0,110,.7,0)},
  plunger:()=>{ctx.save();ctx.translate(0,-60);fillStroke(P('M-12 0 H12 V380 H-12 Z'),'#c98a4a',7);fillStroke(P('M-75 380 Q-75 480 0 480 Q75 480 75 380 Z'),'#e0141e',8);ctx.restore()},
  bag:()=>{ctx.save();ctx.translate(0,60);fillStroke(P('M-90 0 H90 L75 220 H-75 Z'),'#ffde3a',8);line([-50,0,-40,-60,40,-60,50,0],O,10);ctx.fillStyle='#e0141e';ctx.font=`900 50px ${FONT}`;ctx.textAlign='center';ctx.fillText('ЕДА',0,130);ctx.restore()},
  chips:()=>{ctx.save();ctx.translate(0,-40);ctx.rotate(-.3);fillStroke(P('M-80 0 Q-95 -120 -70 -140 H70 Q95 -120 80 0 Q0 15 -80 0 Z'),'#ff4d6d',8);ctx.fillStyle='#ffde3a';ctx.font=`900 44px ${FONT}`;ctx.textAlign='center';ctx.fillText('ЧИПС',0,-55);ctx.restore()},
