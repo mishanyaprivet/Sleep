@@ -1,0 +1,14 @@
+// ---------- captions: classic (first Chikatilo videos), white + red ----------
+captions=function(t){
+  const i=CHUNKS.findIndex((c,i)=>t>=c[0].s-0.04&&(i+1>=CHUNKS.length?t<=c[c.length-1].e+0.5:t<CHUNKS[i+1][0].s-0.04));if(i<0)return;const ch=CHUNKS[i];
+  const y=(CAPY[CURSI]??1250);ctx.font=`900 88px ${FONT}`;ctx.textBaseline='middle';
+  const items=ch.map(w=>w.w.toUpperCase());const sp=24;const widths=items.map(s=>ctx.measureText(s).width);
+  let lines=[[]],lw=[0];items.forEach((it,j)=>{const L=lines.length-1;if(lw[L]+widths[j]>W-120&&lines[L].length){lines.push([]);lw.push(0)}lines[lines.length-1].push(j);lw[lines.length-1]+=widths[j]+sp});
+  const chunkPop=pop(t,ch[0].s-0.04,.18);
+  lines.forEach((ln,li)=>{let x=W/2-(lw[li]-sp)/2;const yy=y+li*104-(lines.length-1)*52;
+    ln.forEach(j=>{const w=ch[j];const active=t>=w.s-0.03;const bare=w.w.replace(/[^\p{L}0-9]/gu,'');
+      const col=(RED.test(bare)||(YEL.test(bare)&&bare.length>3))?'#e63946':'#f4f1ea';
+      const k=pop(t,w.s-0.03,.16);const sc=(active?(0.92+0.1*Math.min(k,1.2)):0.92)*Math.min(1,chunkPop||0.01);
+      ctx.save();ctx.translate(x+widths[j]/2,yy);ctx.scale(sc,sc);ctx.globalAlpha=active?1:.4;ctx.lineJoin='round';ctx.textAlign='center';
+      ctx.fillStyle='rgba(0,0,0,.9)';ctx.lineWidth=18;ctx.strokeStyle='rgba(0,0,0,.95)';ctx.strokeText(items[j],5,8);ctx.fillText(items[j],5,8);ctx.strokeText(items[j],0,0);
+      ctx.fillStyle=col;ctx.fillText(items[j],0,0);ctx.restore();x+=widths[j]+sp})});ctx.globalAlpha=1};

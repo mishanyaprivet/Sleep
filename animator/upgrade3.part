@@ -1,0 +1,32 @@
+// ================= UPGRADE 3: dynamics (micro-cuts, word pulses, drift) + lit captions =================
+function camDyn(t,si,u,d){
+  // word beat pulses: small kick on every word, bigger on key words
+  let p=0;for(const w of T.words){if(w.s>t)break;const k=t-w.s;if(k<.35){const b=w.w.replace(/[^\p{L}0-9]/gu,'');const big=RED.test(b)||(YEL.test(b)&&b.length>3);p=Math.max(p,(big?.045:.014)*Math.exp(-k*9))}}
+  // micro-cuts: every ~1.05 s a new framing inside the scene (hard cut), with its own slow drift
+  const seg=Math.floor(u/1.05),sr=rng(si*31+seg*7+1);const fr=seg===0?0:sr();
+  const z=1+(seg===0?0:.04+fr*.10),ox=(sr()-.5)*70*(seg?1:0),oy=(sr()-.5)*60*(seg?1:0);
+  const lu=(u%1.05)/1.05,dx=(sr()-.5)*40*lu,dy=(sr()-.5)*30*lu;const rot=(sr()-.5)*.02*(seg?1:0);
+  ctx.translate(540,900);ctx.scale(z+p,z+p);ctx.rotate(rot);ctx.translate(-540+ox+dx,-900+oy+dy)}
+for(let i=0;i<MAPB.length;i++){const f=MAPB[i];if(f)MAPB[i]=(u,d,t,si)=>{ctx.save();camDyn(t,si,u,d);try{f(u,d,t,si)}finally{ctx.restore()}}}
+// flash frame on each micro-cut
+const _post3=post;post=function(t,intensity=1){_post3(t,intensity);const sc=T.scenes;let si=0;for(let i=0;i<sc.length;i++)if(t>=sc[i].start-.08)si=i;const u=t-(si?sc[si].start-.08:0);const lc=u%1.05;if(u>1&&lc<.05){ctx.fillStyle='rgba(255,240,220,.10)';ctx.fillRect(0,0,W,H)}};
+// ---------- lit captions ----------
+captions=function(t){
+  const i=CHUNKS.findIndex((c,i)=>t>=c[0].s-0.04&&(i+1>=CHUNKS.length?t<=c[c.length-1].e+0.5:t<CHUNKS[i+1][0].s-0.04));if(i<0)return;const ch=CHUNKS[i];
+  const y=(CAPY[CURSI]??1250);const fs=84;ctx.font=`900 ${fs}px ${FONT}`;ctx.textBaseline='middle';
+  const items=ch.map(w=>w.w.toUpperCase());const sp=22;const widths=items.map(s=>ctx.measureText(s).width);
+  let lines=[[]],lw=[0];items.forEach((it,j)=>{const L=lines.length-1;if(lw[L]+widths[j]>W-130&&lines[L].length){lines.push([]);lw.push(0)}lines[lines.length-1].push(j);lw[lines.length-1]+=widths[j]+sp});
+  // soft warm light pool behind the caption block
+  const ca=clamp((t-ch[0].s+.04)/.2);ctx.save();ctx.globalCompositeOperation='screen';const bw=Math.max(...lw)*.75+120;const g=ctx.createRadialGradient(W/2,y-10,10,W/2,y,bw);g.addColorStop(0,`rgba(255,200,140,${.16*ca})`);g.addColorStop(1,'rgba(255,200,140,0)');ctx.setTransform(1,0,0,.42,0,y*.58);ctx.fillStyle=g;ctx.fillRect(0,y-bw,W,bw*2);ctx.restore();
+  lines.forEach((ln,li)=>{let x=W/2-(lw[li]-sp)/2;const yy=y+li*98-(lines.length-1)*49;
+    ln.forEach(j=>{const w=ch[j];const active=t>=w.s-0.03;const bare=w.w.replace(/[^\p{L}0-9]/gu,'');const red=RED.test(bare)||(YEL.test(bare)&&bare.length>3);
+      const k=clamp((t-w.s+0.03)/.14);const lift=active?(1-eo(k))*18:0;const sc=active?1+.08*Math.sin(Math.PI*clamp(k)):0.96;const ww=widths[j];
+      ctx.save();ctx.translate(x+ww/2,yy+lift);ctx.scale(sc,sc);ctx.globalAlpha=active?1:.38;ctx.textAlign='center';ctx.lineJoin='round';
+      ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=22;ctx.shadowOffsetY=6;ctx.lineWidth=11;ctx.strokeStyle='#0a0606';ctx.strokeText(items[j],0,0);ctx.shadowColor='transparent';
+      if(red&&active){ctx.shadowColor='rgba(255,60,70,.85)';ctx.shadowBlur=30}else if(active){ctx.shadowColor='rgba(255,220,170,.35)';ctx.shadowBlur=18}
+      const gr=ctx.createLinearGradient(0,-fs*.5,0,fs*.5);if(red){gr.addColorStop(0,'#ff8a90');gr.addColorStop(.35,'#ff4654');gr.addColorStop(1,'#b8101f')}else{gr.addColorStop(0,'#fffaf0');gr.addColorStop(.5,'#ffffff');gr.addColorStop(1,'#cfc6b8')}
+      ctx.fillStyle=gr;ctx.fillText(items[j],0,0);ctx.shadowColor='transparent';
+      if(active){// light sweep (glint) passing across the word right after it appears + top rim light
+        const sw=clamp((t-w.s)/.45);if(sw<1){const bx=-ww/2-60+(ww+120)*sw;const lg=ctx.createLinearGradient(bx-50,0,bx+50,0);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.5,'rgba(255,250,235,.85)');lg.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=lg;ctx.fillText(items[j],0,0)}
+        const rg=ctx.createLinearGradient(0,-fs*.5,0,-fs*.1);rg.addColorStop(0,'rgba(255,245,225,.55)');rg.addColorStop(1,'rgba(255,245,225,0)');ctx.fillStyle=rg;ctx.fillText(items[j],0,0)}
+      ctx.restore();x+=ww+sp})});ctx.globalAlpha=1};

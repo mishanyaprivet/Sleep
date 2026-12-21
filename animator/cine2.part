@@ -1,0 +1,12 @@
+// ================= CINE: smooth camera, crossfades, no shake =================
+let XFB=null;window.CAM=window.CAM||{};
+function sceneAt(t){const sc=T.scenes;let si=sc.length-1;for(let i=0;i<sc.length;i++){if(t<(sc[i+1]?sc[i+1].start-0.12:1e9)){si=i;break}}const st=si===0?0:sc[si].start-0.12,en=sc[si+1]?sc[si+1].start-0.12:T.total;return [si,t-st,en-st]}
+function drawShot(si,u,d,t){ctx.save();const cm=CAM[si];const k=ease(clamp(u/d));let cx=540,cy=960,z=1+.045*k,rot=0;
+  if(cm){cx=lerp(cm[0],cm[3],k);cy=lerp(cm[1],cm[4],k);z=lerp(cm[2],cm[5],k);rot=cm[6]?lerp(cm[6],cm[7]||0,k):0}
+  ctx.translate(540,960);ctx.rotate(rot);ctx.scale(z,z);ctx.translate(-cx,-cy);LI=si;MAPB[si](u,d,t,si);ctx.restore()}
+render=function(t){const [si,u,d]=sceneAt(t);ctx.setTransform(1,0,0,1,0,0);const XD=.3;
+  if(si>0&&u<XD){const sc=T.scenes;const pst=si-1===0?0:sc[si-1].start-.12,pen=sc[si].start-.12;drawShot(si-1,t-pst,pen-pst,t);if(!XFB){XFB=document.createElement('canvas');XFB.width=W;XFB.height=H}const xg=XFB.getContext('2d');xg.clearRect(0,0,W,H);xg.drawImage(cv,0,0);
+    drawShot(si,u,d,t);ctx.save();ctx.globalAlpha=1-ease(clamp(u/XD));ctx.drawImage(XFB,0,0);ctx.restore()}else drawShot(si,u,d,t);
+  grade();bloom();post(t,CREEPY_SCENES.has(si)?1:.3);cineFX();let gk=0;T.glitches.forEach(g=>{const k=clamp(1-Math.abs(t-g.t)/g.d);gk=Math.max(gk,k*g.a)});if(gk>0)glitch(gk,t);
+  hud(t,si);CURSI=si;captions(t)};
+window.render=render;

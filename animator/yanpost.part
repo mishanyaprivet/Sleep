@@ -1,0 +1,1 @@
+{const _s=window.setup;window.setup=(tm)=>{const r=_s(tm);T.words.forEach(w=>{w.w=w.w.replace(/блять/i,'бл***').replace(/^мать/i,'м***')});return r}}

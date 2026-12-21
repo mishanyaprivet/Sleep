@@ -1,0 +1,4 @@
+
+window.HS=1.0;
+let TMPF=null;
+function cineFX(){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='soft-light';ctx.fillStyle='rgba(20,60,80,.45)';ctx.fillRect(0,0,W,H);const g3=ctx.createRadialGradient(W*.6,H*.35,50,W*.6,H*.35,900);g3.addColorStop(0,'rgba(255,190,120,.5)');g3.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g3;ctx.fillRect(0,0,W,H);ctx.restore();ctx.fillStyle='#000';ctx.fillRect(0,0,W,110);ctx.fillRect(0,H-110,W,110)}

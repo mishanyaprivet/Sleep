@@ -1,0 +1,12 @@
+// ---------- captions style 6: one key word huge ----------
+captions=function(t){
+  const i=CHUNKS.findIndex((c,i)=>t>=c[0].s-0.04&&(i+1>=CHUNKS.length?t<=c[c.length-1].e+0.5:t<CHUNKS[i+1][0].s-0.04));if(i<0)return;const ch=CHUNKS[i];
+  const y=(CAPY[CURSI]??1250);const bare=w=>w.w.replace(/[^\p{L}0-9]/gu,'');
+  const key=ch.find(w=>RED.test(bare(w))&&bare(w).length>2)||ch.find(w=>YEL.test(bare(w))&&bare(w).length>3);
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+  const draw=(txt,x,yy,size,col,sc,alpha)=>{ctx.save();ctx.translate(x,yy);ctx.scale(sc,sc);ctx.globalAlpha=alpha;ctx.font=`900 ${size}px ${FONT}`;ctx.lineWidth=size*.2;ctx.strokeStyle='rgba(0,0,0,.95)';ctx.fillStyle='rgba(0,0,0,.9)';ctx.strokeText(txt,size*.05,size*.08);ctx.fillText(txt,size*.05,size*.08);ctx.strokeText(txt,0,0);ctx.fillStyle=col;ctx.fillText(txt,0,0);ctx.restore()};
+  if(key){const ki=ch.indexOf(key);const before=ch.slice(0,ki).map(w=>w.w.toUpperCase()).join(' ');const after=ch.slice(ki+1).map(w=>w.w.toUpperCase()).join(' ');const rest=before;const act=t>=key.s-0.03;const k=pop(t,key.s-0.03,.2);
+    ctx.font=`900 140px ${FONT}`;let big=key.w.toUpperCase().replace(/[.,!?…]+$/,'');let size=140;while(ctx.measureText(big).width>980&&size>90){size-=10;ctx.font=`900 ${size}px ${FONT}`}
+    if(rest)draw(rest,540,y-size*.66,52,'#f4f1ea',1,1);
+    draw(big,540,y+size*.12,size,RED.test(bare(key))?'#e63946':'#ffb703',act?Math.min(1.12,.55+.5*Math.min(k,1.1)):.55,act?1:.25);if(after)draw(after,540,y+size*.8,52,'#f4f1ea',1,1)}
+  else{const txt=ch.map(w=>w.w.toUpperCase()).join(' ');ctx.font=`900 88px ${FONT}`;let size=88;while(ctx.measureText(txt).width>980&&size>56){size-=4;ctx.font=`900 ${size}px ${FONT}`}draw(txt,540,y,size,'#f4f1ea',Math.min(1,pop(t,ch[0].s-0.04,.18)||.01),1)}};

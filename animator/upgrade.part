@@ -1,0 +1,38 @@
+// ================= VISUAL UPGRADE: crisper look, textures, grading, nicer captions =================
+let TEXN=null,GRN2=null,DUSTL=null;
+function makeTex(){TEXN=document.createElement('canvas');TEXN.width=540;TEXN.height=960;const g=TEXN.getContext('2d');const id=g.createImageData(540,960);const r=rng(77);
+  for(let y=0;y<960;y++)for(let x=0;x<540;x++){const i=(y*540+x)*4;const v=128+(r()-.5)*60+Math.sin(x*.05+y*.03)*10+Math.sin(x*.21)*6;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}g.putImageData(id,0,0);
+  GRN2=document.createElement('canvas');GRN2.width=GRN2.height=512;const h=GRN2.getContext('2d');const id2=h.createImageData(512,512);const r2=rng(5);for(let i=0;i<id2.data.length;i+=4){const v=r2()*255;id2.data[i]=id2.data[i+1]=id2.data[i+2]=v;id2.data[i+3]=9}h.putImageData(id2,0,0)}
+post=function(t,intensity=1){if(!TEXN)makeTex();
+  // plaster / paper micro-texture for every surface
+  ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.10;ctx.drawImage(TEXN,0,0,W,H);ctx.restore();
+  // split toning: teal shadows, warm highlights
+  ctx.save();ctx.globalCompositeOperation='soft-light';ctx.fillStyle='rgba(30,90,100,.35)';ctx.fillRect(0,0,W,H);
+  const wg=ctx.createRadialGradient(540,820,50,540,820,900);wg.addColorStop(0,'rgba(255,190,120,.28)');wg.addColorStop(1,'rgba(255,190,120,0)');ctx.fillStyle=wg;ctx.fillRect(0,0,W,H);ctx.restore();
+  // floating dust motes catching the light
+  ctx.save();ctx.globalCompositeOperation='lighter';const r=rng(3);for(let i=0;i<70;i++){const x=(r()*W+Math.sin(t*.3+i)*40)%W,y=(r()*H+t*(6+r()*10))%H,a=.05+.12*Math.abs(Math.sin(t*.8+i));ctx.fillStyle=`rgba(255,235,200,${a})`;ctx.beginPath();ctx.arc(x,y,1.2+r()*2.2,0,7);ctx.fill()}ctx.restore();
+  // fine film grain (1px), lighter than before
+  ctx.save();ctx.translate(-(Math.floor(t*24)*97)%512,-(Math.floor(t*24)*61)%512);ctx.fillStyle=ctx.createPattern(GRN2,'repeat');ctx.fillRect(0,0,W+1024,H+1024);ctx.restore();
+  // soft cinematic vignette + letterbox-ish top/bottom falloff
+  const v=ctx.createRadialGradient(W/2,H*.47,W*.38,W/2,H/2,H*.78);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(0,0,0,${.5+.15*intensity})`);ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  const lb=ctx.createLinearGradient(0,0,0,H);lb.addColorStop(0,'rgba(0,0,0,.35)');lb.addColorStop(.12,'rgba(0,0,0,0)');lb.addColorStop(.88,'rgba(0,0,0,0)');lb.addColorStop(1,'rgba(0,0,0,.45)');ctx.fillStyle=lb;ctx.fillRect(0,0,W,H);
+  // rare warm light leak
+  const ll=Math.max(0,Math.sin(t*.35))**12;if(ll>.01){ctx.save();ctx.globalCompositeOperation='screen';const g=ctx.createRadialGradient(W*.95,H*.15,10,W*.95,H*.15,700);g.addColorStop(0,`rgba(255,140,60,${.35*ll})`);g.addColorStop(1,'rgba(255,140,60,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore()}};
+// crisper bloom (less smear)
+bloom=function(){if(!BLM){BLM=document.createElement('canvas');BLM.width=W/3;BLM.height=H/3}const b=BLM.getContext('2d');b.filter='none';b.clearRect(0,0,W/3,H/3);b.filter='brightness(.7) contrast(2.6) blur(5px)';b.drawImage(cv,0,0,W/3,H/3);ctx.save();ctx.globalCompositeOperation='screen';ctx.globalAlpha=.32;ctx.drawImage(BLM,0,0,W,H);ctx.restore()};
+// sharper, richer grade
+grade=function(){if(!OFFG){OFFG=document.createElement('canvas');OFFG.width=W;OFFG.height=H}const g=OFFG.getContext('2d');g.clearRect(0,0,W,H);g.drawImage(cv,0,0);ctx.save();ctx.filter='saturate(.82) contrast(1.18) brightness(.95)';ctx.drawImage(OFFG,0,0);ctx.filter='none';ctx.restore()};
+// ---------- captions: refined classic (white + red), soft shadow, slide-up, red glow ----------
+captions=function(t){
+  const i=CHUNKS.findIndex((c,i)=>t>=c[0].s-0.04&&(i+1>=CHUNKS.length?t<=c[c.length-1].e+0.5:t<CHUNKS[i+1][0].s-0.04));if(i<0)return;const ch=CHUNKS[i];
+  const y=(CAPY[CURSI]??1250);const fs=84;ctx.font=`900 ${fs}px ${FONT}`;ctx.textBaseline='middle';
+  const items=ch.map(w=>w.w.toUpperCase());const sp=22;const widths=items.map(s=>ctx.measureText(s).width);
+  let lines=[[]],lw=[0];items.forEach((it,j)=>{const L=lines.length-1;if(lw[L]+widths[j]>W-130&&lines[L].length){lines.push([]);lw.push(0)}lines[lines.length-1].push(j);lw[lines.length-1]+=widths[j]+sp});
+  lines.forEach((ln,li)=>{let x=W/2-(lw[li]-sp)/2;const yy=y+li*98-(lines.length-1)*49;
+    ln.forEach(j=>{const w=ch[j];const active=t>=w.s-0.03;const bare=w.w.replace(/[^\p{L}0-9]/gu,'');const red=RED.test(bare)||(YEL.test(bare)&&bare.length>3);
+      const k=clamp((t-w.s+0.03)/.14);const lift=active?(1-eo(k))*18:0;const sc=active?1+.08*Math.sin(Math.PI*clamp(k)):0.96;
+      ctx.save();ctx.translate(x+widths[j]/2,yy+lift);ctx.scale(sc,sc);ctx.globalAlpha=active?1:.38;ctx.textAlign='center';ctx.lineJoin='round';
+      ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=22;ctx.shadowOffsetY=6;ctx.lineWidth=11;ctx.strokeStyle='#0a0606';ctx.strokeText(items[j],0,0);ctx.shadowColor='transparent';
+      if(red&&active){ctx.shadowColor='rgba(230,57,70,.75)';ctx.shadowBlur=26}
+      const gr=ctx.createLinearGradient(0,-fs*.5,0,fs*.5);if(red){gr.addColorStop(0,'#ff5a64');gr.addColorStop(1,'#c9182a')}else{gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#dcd6cc')}
+      ctx.fillStyle=gr;ctx.fillText(items[j],0,0);ctx.restore();x+=widths[j]+sp})});ctx.globalAlpha=1};

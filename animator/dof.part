@@ -1,0 +1,3 @@
+// depth of field: draw background into offscreen and blur it
+let DOFC=null;function dof(fn,b=4){if(!DOFC){DOFC=document.createElement('canvas');DOFC.width=W+600;DOFC.height=H+600}const g=DOFC.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,DOFC.width,DOFC.height);g.translate(300,300);const real=ctx;ctx=g;try{fn()}finally{ctx=real}
+  ctx.save();ctx.filter=`blur(${b}px)`;ctx.drawImage(DOFC,-300,-300);ctx.filter='none';ctx.restore()}
