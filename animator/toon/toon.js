@@ -52,7 +52,7 @@ const HEAD='M330 380 C330 250 420 190 505 190 C600 190 680 250 680 380 C680 470 
 const PH={};const ph=s=>PH[s]||(PH[s]=new Path2D(s));
 const EXPR={ // eo: раскрытие глаз; bi/bo: брови (вверх +); m: улыбка; o: рот открыт
  neutral:{eo:1,bi:0,bo:0,m:.1,o:0},smirk:{eo:.85,bi:-6,bo:-4,m:.5,o:0,smirk:1},shock:{eo:1.3,bi:28,bo:18,m:0,o:.9},angry:{eo:.8,bi:-26,bo:6,m:-.5,o:0},
- sad:{eo:.9,bi:24,bo:-10,m:-.6,o:0},focus:{eo:.62,bi:-10,bo:0,m:0,o:0},happy:{eo:.85,bi:8,bo:6,m:.7,o:.25},worried:{eo:1.05,bi:20,bo:-6,m:-.3,o:.15},annoyed:{eo:.6,bi:-8,bo:8,m:-.35,o:0}};
+ sad:{eo:.9,bi:24,bo:-10,m:-.6,o:0},focus:{eo:.62,bi:-10,bo:0,m:0,o:0},happy:{eo:.85,bi:8,bo:6,m:.7,o:.25},worried:{eo:1.05,bi:20,bo:-6,m:-.3,o:.15},annoyed:{eo:.6,bi:-8,bo:8,m:-.35,o:0},tired:{eo:.42,bi:6,bo:-6,m:-.15,o:0},cry:{eo:.55,bi:26,bo:-12,m:-.7,o:.35}};
 const SP={
  TEMA:{name:'ТЁМА',pants:'#34416a',legs:'#34416a',skin:'#f2c9a5',skinD:'#d9a07d',hair:'#3b2418',hairL:'#6b4128',iris:'#7a9a3a',irisD:'#3e5418',top:'hoodie',col:'#2f5fd8',colD:'#1f3fa0',hairStyle:'spiky'},
  GOAL:{name:'ТЁМА',pants:'#2f5fd8',legs:'#2f5fd8',skin:'#f2c9a5',skinD:'#d9a07d',hair:'#3b2418',hairL:'#6b4128',iris:'#7a9a3a',irisD:'#3e5418',top:'jersey',col:'#e8262c',colD:'#a50d12',hairStyle:'spiky',num:'1',glove:'#ffde3a'},
@@ -98,6 +98,7 @@ function head(sp,st,t){const e=Object.assign({},EXPR[st.expr||'neutral']||EXPR.n
   mouth(sp,st,e);hairFront(sp,t);
   if(st.sweat){ctx.save();ctx.translate(712,330+((t*60)%40));fillStroke(ph('M0 0 C15 15 20 30 13 42 C1 44 -7 30 0 0 Z'),'#8fd0ff',5);ctx.restore()}
   if(st.bandage){ctx.save();ctx.translate(410,470);ctx.rotate(-.5);fillStroke(ph('M-60 -18 H60 V18 H-60 Z'),'#f5e0c0',6);ctx.rotate(1);fillStroke(ph('M-60 -18 H60 V18 H-60 Z'),'#f5e0c0',6);ctx.restore()}
+  if(st.tears){ctx.fillStyle='rgba(120,200,255,.85)';[425,582].forEach((x,i)=>{const k=((t*1.5+i*.5)%1);ctx.beginPath();ctx.ellipse(x+(i?20:-20),470+k*160,14,22,0,0,7);ctx.fill();ctx.strokeStyle=O;ctx.lineWidth=4;ctx.stroke()})}
   if(st.vein){ctx.save();ctx.translate(640,250);ctx.strokeStyle='#e0141e';ctx.lineWidth=9;[0,1,2,3].forEach(i=>{ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(8,8);ctx.quadraticCurveTo(26,8,26,30);ctx.stroke()});ctx.restore()}}
 // руки: углы от вертикали вниз; >0 — наружу. a2 — абсолютный угол предплечья
 const POSE={idle:[[.12,.05],[.12,.05]],cross:[[.12,-1.65],[.18,-1.45]],hips:[[.75,-.7],[.75,-.7]],self:[[.15,-2.2],[.12,.05]],point:[[1.35,1.45],[.12,.05]],up:[[.5,2.85],[.12,.05]],shrug:[[.85,2.3],[.85,2.3]],game:[[.05,-.9],[.05,-.9]],wave:[[1.1,2.6],[.12,.05]],fist:[[.5,-2.75],[.5,-2.75]],phone:[[.3,-2.8],[.12,.05]],arms:[[1.45,1.6],[1.45,1.6]],cheer:[[.9,2.3],[.9,2.3]],catch:[[.35,-2.2],[.35,-2.2]],face:[[.3,-2.75],[.3,-2.75]]};
@@ -167,7 +168,7 @@ function render(t){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);const i=
   if(sh.over)sh.over(t,u,sh);captions(t);flash(t,sh.s,.1,.5)}
 
 // ---------- реквизит ----------
-const ITEM={phone:()=>{ctx.save();ctx.translate(0,40);fillStroke(P('M-38 -80 H38 V80 H-38 Z'),'#1b1b1b',7);ctx.fillStyle='#5ce1e6';ctx.fillRect(-28,-66,56,120);ctx.restore()},ball:()=>{soccer(0,110,.7,0)},
+const ITEM={glass:()=>{ctx.save();ctx.translate(0,30);fillStroke(P('M-35 -70 H35 L28 70 H-28 Z'),'rgba(170,225,255,.9)',7);ctx.fillStyle='rgba(80,170,255,.6)';ctx.fillRect(-30,-10,60,75);ctx.restore()},carrot:()=>{ctx.save();ctx.translate(0,40);ctx.rotate(.4);fillStroke(P('M-22 -20 L22 -20 L0 150 Z'),'#ff8a1f',7);line([0,-20,-20,-70],'#4fd26a',10);line([0,-20,15,-75],'#4fd26a',10);ctx.restore()},icecream:()=>{ctx.save();ctx.translate(0,-20);fillStroke(P('M-30 0 L30 0 L0 110 Z'),'#e0a050',7);ell(0,-10,40,36,'#ffb3d1',7);ctx.restore()},phone:()=>{ctx.save();ctx.translate(0,40);fillStroke(P('M-38 -80 H38 V80 H-38 Z'),'#1b1b1b',7);ctx.fillStyle='#5ce1e6';ctx.fillRect(-28,-66,56,120);ctx.restore()},ball:()=>{soccer(0,110,.7,0)},
  plunger:()=>{ctx.save();ctx.translate(0,-60);fillStroke(P('M-12 0 H12 V380 H-12 Z'),'#c98a4a',7);fillStroke(P('M-75 380 Q-75 480 0 480 Q75 480 75 380 Z'),'#e0141e',8);ctx.restore()},
  bag:()=>{ctx.save();ctx.translate(0,60);fillStroke(P('M-90 0 H90 L75 220 H-75 Z'),'#ffde3a',8);line([-50,0,-40,-60,40,-60,50,0],O,10);ctx.fillStyle='#e0141e';ctx.font=`900 50px ${FONT}`;ctx.textAlign='center';ctx.fillText('ЕДА',0,130);ctx.restore()},
  chips:()=>{ctx.save();ctx.translate(0,-40);ctx.rotate(-.3);fillStroke(P('M-80 0 Q-95 -120 -70 -140 H70 Q95 -120 80 0 Q0 15 -80 0 Z'),'#ff4d6d',8);ctx.fillStyle='#ffde3a';ctx.font=`900 44px ${FONT}`;ctx.textAlign='center';ctx.fillText('ЧИПС',0,-55);ctx.restore()},
@@ -215,4 +216,8 @@ function yard(t,opt={}){ctx.fillStyle='#8fd8ff';ctx.fillRect(-60,-60,W+120,H+120
 function goal(x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=3;for(let i=-400;i<=400;i+=40){line([i,-480,i*.9,0],'rgba(255,255,255,.55)',3)}for(let j=-480;j<=0;j+=40)line([-400,j,400,j],'rgba(255,255,255,.55)',3);
   line([-420,0,-420,-500,420,-500,420,0],O,46);line([-420,0,-420,-500,420,-500,420,0],'#2fb35a',30);ctx.restore()}
 function ball(x,y,s,t,spin=3){soccer(x,y,s,t*spin/3)}
+function phoneUI(cx,cy,s,t,draw){ctx.save();ctx.translate(cx,cy);ctx.scale(s,s);fillStroke(P('M-260 -470 Q-260 -520 -210 -520 H210 Q260 -520 260 -470 V470 Q260 520 210 520 H-210 Q-260 520 -260 470 Z'),'#1b1b1b',12);
+  ctx.fillStyle='#f4f1ff';ctx.beginPath();ctx.roundRect(-235,-470,470,940,30);ctx.fill();fillStroke(P('M-60 -505 H60 V-485 H-60 Z'),'#333',0);draw();ctx.restore()}
+function starsRing(x,y,t,r=140){for(let i=0;i<5;i++){const a=t*4+i*Math.PI*2/5;ctx.save();ctx.translate(x+Math.cos(a)*r,y+Math.sin(a)*r*.35);ctx.rotate(a);ctx.beginPath();for(let k=0;k<10;k++){const rr=k%2?14:34,aa=k*Math.PI/5;ctx.lineTo(Math.cos(aa)*rr,Math.sin(aa)*rr)}ctx.closePath();ctx.fillStyle='#ffde3a';ctx.fill();ctx.strokeStyle=O;ctx.lineWidth=6;ctx.stroke();ctx.restore()}}
+function confetti(t){const r=rng(13);const cs=['#ff4d6d','#5ce1e6','#ffde3a','#4fd26a','#7c5cff'];for(let i=0;i<60;i++){const x=r()*W,sp=250+r()*300;const y=-50+((t*sp+r()*2000)%2000);ctx.save();ctx.translate(x+Math.sin(t*3+i)*30,y);ctx.rotate(t*5+i);ctx.fillStyle=cs[i%5];ctx.fillRect(-12,-6,24,12);ctx.restore()}}
 window.setup=setup;window.render=render;
