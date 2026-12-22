@@ -16,5 +16,6 @@ html=f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}html,body{
 {open(os.path.join(here,'pro.js')).read()}
 {open(os.path.join(here,'pro2.js')).read()}
 {open(os.path.join(here,'capstyles.js')).read() if os.path.exists(os.path.join(here,'capstyles.js')) else ''}
+{open(os.path.join(here,'tcstyle.js')).read()}
 {open(os.path.join(ep,'scenes.js')).read()}</script></body></html>"""
 open(os.path.join(ep,'anim.html'),'w').write(html);print('built',ep)
