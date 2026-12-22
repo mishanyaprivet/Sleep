@@ -1,5 +1,5 @@
 // ===== 10 стилей субтитров (+ плашки сверху в том же стиле). Выбор: window.CAPSTYLE = 1..10 =====
-window.CAPSTYLE=window.CAPSTYLE||4;
+window.CAPSTYLE=window.CAPSTYLE||7;
 const CS={
  1:{name:'Классика TikTok',font:'900 96px Montserrat',fill:'#fff',act:'#ffe600',stroke:'#000',sw:22,shadow:0},
  2:{name:'Жёлтый MrBeast',font:'900 100px Montserrat',fill:'#ffe600',act:'#3dff6e',stroke:'#000',sw:24,shadow:10},
@@ -34,7 +34,7 @@ captions=function(t,y=1250){const c=CHUNKS.find(c=>t>=c.s&&t<c.e);if(!c)return;c
     else{if(!act&&S.grad)ctx.globalAlpha=.55;ctx.fillStyle=f;ctx.fillText(s,0,0)}
     ctx.restore();x+=ws[i]+gap});ctx.restore()};
 // плашки сверху в стиле выбранных субтитров
-const _pill=pill;pill=function(x,y,text,k=1,bg='#1d2450',fg='#fff',size=56){if(k<=0)return;const S=CS[window.CAPSTYLE]||CS[1];const fam=S.font.replace(/^\d+ \d+px /,'');const wgt=S.font.split(' ')[0];
+const _pill=pill;pill=function(x,y,text,k=1,bg='#1d2450',fg='#fff',size=56){if(k<=0)return;if(window.PILLSKIP&&window.PILLSKIP.some(r=>r.test(text)))return;const S=CS[window.CAPSTYLE]||CS[1];const fam=S.font.replace(/^\d+ \d+px /,'');const wgt=S.font.split(' ')[0];
   ctx.save();ctx.translate(x,y);ctx.scale(k,k);ctx.font=`${wgt} ${size}px ${fam}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';const w=ctx.measureText(text).width;
   if(S.box){ctx.fillStyle=S.box;ctx.beginPath();ctx.roundRect(-w/2-30,-size*.75,w+60,size*1.5,18);ctx.fill();ctx.fillStyle=S.act;ctx.fillText(text,0,size*.04)}
   else if(S.glow){ctx.shadowColor=S.glow;ctx.shadowBlur=30;ctx.fillStyle='#fff';ctx.fillText(text,0,0);ctx.fillText(text,0,0)}

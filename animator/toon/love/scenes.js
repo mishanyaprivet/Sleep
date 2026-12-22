@@ -70,6 +70,7 @@ const chew=t=>.25+.35*Math.abs(Math.sin(t*14));
 const RIMT='#7fe8ff',RIML='#ffc8ec';
 const sleepS={expr:'sleepy',blink:0};
 function inBed(t,people,dim=0){bedroomD(t,dim);litChar(()=>people.forEach(p=>proChar(p.x,p.y,p.s,p.sp,Object.assign({t},p.st))),'#ffffff');bedFront(120,1230,840,t)}
+window.PILLSKIP=[/^ОДЕЯЛО$/,/^КРОВАТЬ$/,/^РУКУ$/,/СПИМ СО СВЕТОМ/,/БОИТСЯ ТЕМНОТЫ/,/БОЮСЬ ЛЕРУ/,/ДО УТРА/,/ПРОСТО ИНТЕРЕСНО/,/ЗАДЫХАЮСЬ/,/КАЗАРМА/,/НА КРАЮ/,/С КЕМ Я ЖИВУ/,/ДИКТАТОР, А НЕ/,/БУДИТЬ ЖАЛКО/,/ХРУМ/,/ЛАЙК У БЫВШЕЙ/,/2 ГОДА/,/^СЛЁЗЫ$/,/СЧАСТЛИВА/,/КОММЕНТ УДАЛЁН/,/ОБЕЩАЛ В ПАРК/,/ОТРУБИЛСЯ/];
 window.init=()=>{
  const S=i=>T.scenes[i].start,L=(i,re,n=0)=>{const ws=T.words.filter(w=>w.l===i&&re.test(w.w));return ws[n]?ws[n].s:S(i)};const lE=i=>T.scenes[i].end;const E=i=>S(i)-.05;
  window.TOTAL=T.dur+1.2;

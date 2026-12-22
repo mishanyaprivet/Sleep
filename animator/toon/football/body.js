@@ -6,6 +6,7 @@ const RIMT='#7fe8ff',RIMK='#ffe08a',RIMS='#ff9a7a';
 const UP={l:{x:-380,y:-150,pose:'fist'},r:{x:380,y:-150,pose:'fist'}},SHRUG={l:{x:-560,y:420,pose:'open'},r:{x:560,y:420,pose:'open'}},CATCH={l:{x:-260,y:260,pose:'open'},r:{x:260,y:260,pose:'open'}},HANDS_HEAD={l:{x:-170,y:-220,pose:'open'},r:{x:170,y:-220,pose:'open'}};
 function yardBg(t,goal=true){blurScene(()=>yardD(t,{goal}),3)}
 function full(people,rim='#ffffff'){litChar(()=>people.forEach(p=>{ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot||0);proChar(0,0,p.s,p.sp,Object.assign({legs:1},p.st));ctx.restore()}),rim)}
+window.PILLSKIP=[/ЛЕГЕНДА ДВОРА/,/КАРЬЕРА В ФИФА/,/^ДОТА\?$/,/^ТАНКИ\?$/,/ТАК МОЖНО/,/МИНУТ ПОИСКОВ/,/ЗВОНЮ МАМЕ/,/НЕ СЛОМАЙ/,/МНЕ 22/,/НА КОНУ/,/^НОГОЙ/,/^РУКОЙ/,/^ЛИЦОМ/,/КРИВОНОГИЕ/,/ДЕНЕГ/,/ЗА ВАС ИГРАЮ/,/^ПЕНАЛЬТИ$/,/В УГОЛ/,/^АСФАЛЬТ$/,/ПЕРЕХОТЕЛ/,/РЕПУТАЦИЯ/,/^ШТРАФНОЙ$/,/МЯЧ ЛЕТИТ/,/ПОЙМАЛ/,/^ПОБЕДА!$/,/КАК БУФФОН/];
 window.init=()=>{
  const S=i=>T.scenes[i].start,L=(i,re,n=0)=>{const ws=T.words.filter(w=>w.l===i&&re.test(w.w));return ws[n]?ws[n].s:S(i)};const lE=i=>T.scenes[i].end;const E=i=>S(i)-.05;
  window.TOTAL=T.dur+1.2;const tNa=L(1,/^на$/i);
