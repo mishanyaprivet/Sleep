@@ -15,6 +15,7 @@ html=f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}html,body{
 <canvas id="c" width="1080" height="1920"></canvas><script>{open(os.path.join(here,'toon.js')).read()}
 {open(os.path.join(here,'pro.js')).read()}
 {open(os.path.join(here,'pro2.js')).read()}
+{open(os.path.join(here,'pro3.js')).read()}
 {open(os.path.join(here,'capstyles.js')).read() if os.path.exists(os.path.join(here,'capstyles.js')) else ''}
 {open(os.path.join(here,'tcstyle.js')).read()}
 {open(os.path.join(ep,'scenes.js')).read()}</script></body></html>"""
