@@ -9,3 +9,14 @@ animator/toon/*/anim.html
 animator/toon/*/events.json
 animator/toon/*/*_test.mp4
 animator/toon/*/*.mp4
+animator/toon/styles/*/*.mp4
+animator/toon/styles/*/*.wav
+animator/toon/styles/*/*.jpg
+animator/toon/styles/*/anim.html
+animator/toon/styles/*/events.json
+animator/toon3d/node_modules/
+animator/toon3d/*/*.mp4
+animator/toon3d/*/*.wav
+animator/toon3d/*/*.jpg
+animator/toon3d/*/anim.html
+animator/toon3d/*/*.mp3

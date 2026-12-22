@@ -9,14 +9,14 @@ css=''.join(f"@font-face{{font-family:'{fam}';font-weight:{w};src:url('../fonts/
  ('Oswald',700,'oswald-cyrillic-700-normal.woff2','unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;'),('Oswald',700,'oswald-latin-700-normal.woff2',''),
  ('Comfortaa',700,'comfortaa-cyrillic-700-normal.woff2','unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;'),('Comfortaa',700,'comfortaa-latin-700-normal.woff2',''),
  ('Exo 2',900,'exo-2-cyrillic-900-normal.woff2','unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;'),('Exo 2',900,'exo-2-latin-900-normal.woff2',''),
- ('Russo One',400,'russo-one-latin-400-normal.woff2','')])
+ ('Russo One',400,'russo-one-latin-400-normal.woff2',''),('Press Start 2P',400,'press-start-2p-cyrillic-400-normal.woff2','unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;'),('Press Start 2P',400,'press-start-2p-latin-400-normal.woff2','')])
+STYLE=os.environ.get('STYLE','cel')
+FONTREL=os.path.relpath(os.path.join(here,'fonts'),os.path.abspath(ep))
+css=css.replace('../fonts/',FONTREL+'/')
+parts={'flat':['toon.js','tcstyle.js'],'soft':['toon.js','pro.js','pro2.js','nooutline.js','tcstyle.js'],'cel':['toon.js','pro.js','pro2.js','pro3.js','tcstyle.js'],'comic':['toon.js','tcstyle.js','comic.js'],'pixel':['toon.js','tcstyle.js','pixel.js']}[STYLE]
+BODY='\n'.join(open(os.path.join(here,f)).read() for f in parts)
 html=f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}html,body{{margin:0;background:#000}}canvas{{display:block}}</style></head><body>
 <div style="font-family:Rubik;font-weight:900;position:absolute;opacity:0">аА</div><div style="font-family:'Russo One';position:absolute;opacity:0">аА</div><div style="font-family:\'Montserrat\';font-weight:900;position:absolute;opacity:0">аАaA</div><div style="font-family:\'Unbounded\';font-weight:900;position:absolute;opacity:0">аАaA</div><div style="font-family:\'Nunito\';font-weight:900;position:absolute;opacity:0">аАaA</div><div style="font-family:\'Oswald\';font-weight:700;position:absolute;opacity:0">аАaA</div><div style="font-family:\'Comfortaa\';font-weight:700;position:absolute;opacity:0">аАaA</div><div style="font-family:\'Exo 2\';font-weight:900;position:absolute;opacity:0">аАaA</div>
-<canvas id="c" width="1080" height="1920"></canvas><script>{open(os.path.join(here,'toon.js')).read()}
-{open(os.path.join(here,'pro.js')).read()}
-{open(os.path.join(here,'pro2.js')).read()}
-{open(os.path.join(here,'pro3.js')).read()}
-{open(os.path.join(here,'capstyles.js')).read() if os.path.exists(os.path.join(here,'capstyles.js')) else ''}
-{open(os.path.join(here,'tcstyle.js')).read()}
+<canvas id="c" width="1080" height="1920"></canvas><script>{BODY}
 {open(os.path.join(ep,'scenes.js')).read()}</script></body></html>"""
 open(os.path.join(ep,'anim.html'),'w').write(html);print('built',ep)

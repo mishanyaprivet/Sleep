@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs');const {spawn}=requ
 (async()=>{const PAR=+(process.env.PAR||3);const b=await chromium.launch();
 const timing=JSON.parse(fs.readFileSync('timing.json'));const pages=[];let r;
 for(let k=0;k<PAR;k++){const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+process.cwd()+'/anim.html');
- await p.evaluate(async()=>{await document.fonts.load('900 50px Rubik');await document.fonts.load('50px "Russo One"');await document.fonts.ready});r=await p.evaluate(t=>setup(t),timing);pages.push(p)}
+ await p.evaluate(async()=>{await document.fonts.load('900 50px Rubik');await document.fonts.load('50px "Russo One"');await document.fonts.load('30px "Press Start 2P"','АБВ');await document.fonts.ready});r=await p.evaluate(t=>setup(t),timing);pages.push(p)}
 fs.writeFileSync('events.json',JSON.stringify(r));
 const fps=30;let N=Math.ceil(r.total*fps);const ST=Math.round(+(process.env.START||0)*fps);if(process.env.LIMIT)N=Math.min(N,ST+Math.ceil(+process.env.LIMIT*fps));
 const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',String(fps),'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-t',String(r.total),'-movflags','+faststart','video.mp4'],{stdio:['pipe','inherit','inherit']});
