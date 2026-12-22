@@ -1,2 +1,2 @@
-function drawCover(){const t=1.3;bedTop(t,[{x:1000,y:560,s:.42,rot:.5,sp:TPJ,st:{expr:'shock',blink:0,sweat:1}},{x:500,y:640,s:.62,rot:-.55,sp:LP,st:{expr:'smirk',blink:1}}],null);zzz(460,500,t);
- header('ОНА ОТЖАЛА','ВСЮ КРОВАТЬ','#ffde3a',200,110);stamp(540,1520,'ДИКТАТОР','#e0141e',1,-.12,110);pill(540,1790,'НУ КОРОЧЕ',1,'#e0141e','#fff',60)}
+function drawCover(){const t=1.3;bedTopD(t,[{x:1000,y:500,s:.3,rot:.55,sp:TPJ,st:{expr:'bulge',sweat:1,arms:{l:{x:-500,y:-150,pose:'open'},r:{x:500,y:-100,pose:'open'}}}},{x:520,y:450,s:.44,rot:-.45,sp:LP,st:{expr:'sleepy',walk:1.4,arms:{l:{x:-700,y:150},r:{x:700,y:350}}}}],null);zzz(470,360,t);
+ header('ОНА ОТЖАЛА','ВСЮ КРОВАТЬ','#ffde3a',200,110);stamp(540,1560,'ДИКТАТОР','#e0141e',1,-.12,110);pill(540,1800,'НУ КОРОЧЕ',1,'#e0141e','#fff',60)}
