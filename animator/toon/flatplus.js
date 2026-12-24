@@ -1,5 +1,5 @@
 // ===== улучшения «дотовского» стиля: 2x суперсэмплинг, пальцы, мимика, рот по голосу, свет =====
-window.FLATPLUS=1;const SSF=2;
+window.FLATPLUS=1;window.NOFLASH=1;const SSF=2;
 cv.width=W*SSF;cv.height=H*SSF;
 {const st=CanvasRenderingContext2D.prototype.setTransform;ctx.setTransform=function(a,b,c,d,e,f){if(typeof a==='object')return st.call(this,a);return st.call(this,a*SSF,b*SSF,c*SSF,d*SSF,e*SSF,f*SSF)};ctx.resetTransform=function(){st.call(this,SSF,0,0,SSF,0,0)}}
 ctx.setTransform(1,0,0,1,0,0);
@@ -27,6 +27,6 @@ const _mouthF=mouth;mouth=function(sp,st,e){if(e.puff){ell(395,520,48,36,'rgba(2
   _mouthF(sp,st,e)};
 // цветной свет поверх кадра (перед субтитрами)
 function lightPass(kind,t){if(!kind)return;ctx.save();if(kind==='night'){ctx.globalCompositeOperation='multiply';ctx.fillStyle='rgba(120,110,200,.18)';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='screen';const g=ctx.createRadialGradient(120,1000,40,120,1000,900);g.addColorStop(0,'rgba(255,190,110,.35)');g.addColorStop(1,'rgba(255,190,110,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
-  else if(kind==='day'){ctx.globalCompositeOperation='screen';const g=ctx.createRadialGradient(900,200,40,900,200,1400);g.addColorStop(0,'rgba(255,230,160,.35)');g.addColorStop(1,'rgba(255,230,160,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  else if(kind==='day'){ctx.globalCompositeOperation='screen';const g=ctx.createRadialGradient(900,200,40,900,200,1400);g.addColorStop(0,'rgba(255,230,160,.13)');g.addColorStop(1,'rgba(255,230,160,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
   ctx.restore();ctx.save();const v=ctx.createRadialGradient(540,900,520,540,900,1300);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,kind==='night'?'rgba(10,0,40,.45)':'rgba(40,10,0,.25)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);ctx.restore()}
 const _rF=render;render=function(t){const cap=captions;captions=()=>{};_rF(t);captions=cap;const sh=SHOTS.find(s=>t>=s.s&&t<s.e)||SHOTS[SHOTS.length-1];ctx.setTransform(1,0,0,1,0,0);lightPass(sh&&sh.light,t);captions(t)};
