@@ -16,6 +16,7 @@ css=css.replace('../fonts/',FONTREL+'/')
 parts={'flat':['toon.js','tcstyle.js'],'flatplus':['toon.js','pro.js','flatplus.js'],'soft':['toon.js','pro.js','pro2.js','nooutline.js','tcstyle.js'],'cel':['toon.js','pro.js','pro2.js','pro3.js','tcstyle.js'],'comic':['toon.js','tcstyle.js','comic.js'],'pixel':['toon.js','tcstyle.js','pixel.js']}[STYLE]
 BODY='\n'.join(open(os.path.join(here,f)).read() for f in parts)
 PROPS=os.path.join(ep,'props.js');PROPS=open(PROPS).read() if os.path.exists(PROPS) else ''
+if PROPS.startswith('//include '):PROPS=open(os.path.join(ep,PROPS.split('\n')[0].split()[1])).read()+'\n'+PROPS
 html=f"""<!doctype html><html><head><meta charset="utf-8"><style>{css}html,body{{margin:0;background:#000}}canvas{{display:block}}</style></head><body>
 <div style="font-family:Rubik;font-weight:900;position:absolute;opacity:0">аА</div><div style="font-family:'Russo One';position:absolute;opacity:0">аА</div><div style="font-family:\'Montserrat\';font-weight:900;position:absolute;opacity:0">аАaA</div><div style="font-family:\'Unbounded\';font-weight:900;position:absolute;opacity:0">аАaA</div><div style="font-family:\'Nunito\';font-weight:900;position:absolute;opacity:0">аАaA</div><div style="font-family:\'Oswald\';font-weight:700;position:absolute;opacity:0">аАaA</div><div style="font-family:\'Comfortaa\';font-weight:700;position:absolute;opacity:0">аАaA</div><div style="font-family:\'Exo 2\';font-weight:900;position:absolute;opacity:0">аАaA</div>
 <canvas id="c" width="1080" height="1920"></canvas><script>{BODY}
