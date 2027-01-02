@@ -1,0 +1,10 @@
+window.METER=(t)=>null;
+const CAM={0:[540,960,1,540,950,1.06]};
+const SB=[];const at=(re,o)=>wl(re)??(T.scenes[LI].start+o);
+SB[0]=(u,d,t,si)=>{const a=at(/подвёз/i,1)-.05,b=at(/^А$/,2.2)-.05,c=at(/^её$/i,3.5)-.05;ctx.save();
+ if(t<a){PZ(u,.3);roadPOV(t,{spd:.35});hero(560,930+u*18,1.22+u*.12,CH.POP,{t,mode:'full',expr:'scared',gest:'raise',gk:1,look:0,blink:0,light:'rgba(255,240,205,.5)'})}
+ else if(t<b){PZ(t-a,.12);carFront(t,(x,y)=>hero(x,y,1.95,CH.VOD,{t,expr:'neutral',look:.7,turn:.2,blink:blinkAt(t,1),light:'rgba(255,210,150,.35)'}),(x,y)=>hero(x,y,1.85,CH.POP,{t,expr:'sad',look:-.1,lookY:.7,blink:blinkAt(t,4),light:'rgba(255,210,150,.35)'}))}
+ else if(t<c){PZ(t-b,.25);carRadio(t,['РОЗЫСК','98.4 FM'])}
+ else{PZ(t-c,.35);dof(()=>{roadPOV(t,{spd:.9});dim(.35,'4,8,18')},7);const k=eo(clamp((t-c-.1)/.5));hero(540,1120,2.9,CH.POP,{t,expr:'cold',look:lerp(.9,0,k),turn:lerp(.45,0,k),blink:0,under:.45,light:'rgba(120,160,225,.45)'});stamp(540,520,'3 ДНЯ',C.red,(t-at(/^три/i,4.3))/.2,-.06,140)}
+ ctx.restore()};
+const MAPB=SB;

@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const [dir,...ts]=process.argv.slice(2);const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});const er=[];p.on('pageerror',e=>er.push(e.message));
+await p.goto('file://'+process.cwd()+'/'+dir+'/anim.html');await p.evaluate(()=>document.fonts.ready);await p.evaluate(t=>setup(t),JSON.parse(fs.readFileSync(dir+'/timing.json')));
+const sh=await p.evaluate(ts=>{const o=document.createElement('canvas');const n=ts.length,c=Math.min(8,n),r=Math.ceil(n/c);o.width=c*300;o.height=r*533;const g=o.getContext('2d');ts.forEach((t,i)=>{try{render(t);g.drawImage(cv,(i%c)*300,Math.floor(i/c)*533,300,533)}catch(e){g.fillStyle='red';g.font='20px sans';g.fillText(t+' '+e.message.slice(0,40),(i%c)*300,Math.floor(i/c)*533+60)}});return o.toDataURL('image/jpeg',.9)},ts.map(Number));
+fs.writeFileSync(dir+'_sheet.jpg',Buffer.from(sh.split(',')[1],'base64'));console.log(dir,er.join('|')||'ok');await b.close()})();

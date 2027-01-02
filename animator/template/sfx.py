@@ -81,7 +81,7 @@ def bell():
 (add(out,bell(),ev['bell'],1.0) if ev.get('bell',-1)>=0 else None)
 def horn():
     n=int(2.2*SR);t=np.arange(n)/SR;x=(np.sign(np.sin(2*np.pi*233*t))*.5+np.sin(2*np.pi*277*t))*env(n,.15,1.2);return norm(bp(x,100,2500),.7)
-add(out,horn(),T['scenes'][1]['start']+.8,.6)
+for h_ in ev.get('horn',[]): add(out,horn(),h_,.6)
 def keyclick():
     n=int(.035*SR);x=bp(rng.standard_normal(n),1500,7000)*env(n,.0005,.008);return norm(x,.5)
 for e in ev.get('typing',[]): add(out,keyclick(),e,.35)
@@ -91,7 +91,7 @@ for e in ev['glitch']: add(out,glitchs(),e,.5)
 for e in ev['shutter']: add(out,shutter(),e,.8)
 for s,b in ev['heart']: add(out,heartbeat(b,96),s,.9)
 add(out,riser(1.8),ev['riser'],.6)
-for k in np.arange(ev['choice'][0],ev['choice'][1],.5): add(out,tick(),k,.6)
+for k in [q for q in np.arange(ev['choice'][0],ev['choice'][1],.5) if q>=0]: add(out,tick(),k,.6)
 for a_,b_ in ev.get('silence',[]):
     i,j=int(a_*SR),int(b_*SR);ramp=np.ones(j-i);n=min(2000,(j-i)//4);ramp[:n]=np.linspace(1,0,n);ramp[n:]=0
     bed[i:j]*=ramp;out[i:j]*=ramp
